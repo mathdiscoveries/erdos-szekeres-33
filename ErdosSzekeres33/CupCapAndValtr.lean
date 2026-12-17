@@ -22,7 +22,7 @@ import Mathlib.Tactic.Positivity
 
 /-!
 # Prong 1 (Theorem 1.4) & Prong 3: Erdős–Szekeres Cup-Cap Theorem, Sharp Cup-Cap Walls
-# (`W_{6,5}` at `35/36`, `W_{7,6}` at `127/128`), Erdős–Tuza–Valtr Lower Bounds
+# (`W_{6,5}` at `35/36`, `W_{7,6}` at `126/127`), Erdős–Tuza–Valtr Lower Bounds
 # (`N(7,5,6) ≥ 25`, `N(7,6,7) ≥ 31`), and Strong Valtr Cluster Elimination in `ℝ²`
 
 Proves unconditionally in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard
@@ -36,8 +36,12 @@ axioms only):
    - For all `a, b ≥ 2`, constructs an explicit `x`-distinct general-position set `W(a, b) ⊂ ℝ²`
      of size `Nat.choose (a + b - 4) (a - 2)` with `NoCup W a` and `NoCap W b`.
    - Instant Prong 3 corollaries: `W(6, 5)` has `35` points (yielding `33, 34, 35`-point sets
-     with no `6`-cup and no `5`-cap, refuting any pure `(6-cup, 5-cap)` bound below `36`),
-     and `W(7, 6)` has `126` points (no `7`-cup, no `6`-cap; `1`-pole wall at `127/128`).
+     with no `6`-cup and no `5`-cap, so the pure `(6-cup, 5-cap)` wall has max avoider `35`
+     and forcing threshold `36`, i.e. `35/36`), and `W(7, 6)` has `126` points with no `7`-cup
+     and no `6`-cap (so the pure `(7-cup, 6-cap)` wall has max avoider `126` and forcing
+     threshold `127`, i.e. `126/127`; under the `1`-pole Tóth–Valtr central-projection
+     convention, reserving one extreme pole shifts the pole-inclusive avoider/forcing counts
+     by `+1` to `127/128`).
 3. **Erdős–Tuza–Valtr (1996) Lower Bounds (`etv_lower_bound` & `prong3_etv_bounds`):**
    - For all `2 ≤ a ≤ k`, `2 ≤ b ≤ k`, `a + b ≥ k + 2`, constructs an `x`-distinct
      general-position set of size `∑ i ∈ Finset.Icc (k - b) (a - 2), Nat.choose (k - 2) i`
@@ -836,10 +840,13 @@ theorem erdos_szekeres_cup_cap_sharp {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
         rw [← hn]
         exact ⟨P, hPcard, hPxd, hPgp, hPcup, hPcap⟩
 
-/-- **Prong 3 (Pure Cup-Cap Walls at `35/36` and `127/128`):**
+/-- **Prong 3 (Pure Cup-Cap Walls at `35/36` and `126/127`):**
 Explicit `x`-distinct general-position planar sets of sizes `33`, `34`, `35` avoid all
-`6`-cups and `5`-caps (pure `(6-cup, 5-cap)` wall at `35`), and a `126`-point planar set
-avoids all `7`-cups and `6`-caps (1-pole Tóth–Valtr wall at `127`). -/
+`6`-cups and `5`-caps (pure `(6-cup, 5-cap)` wall: max avoider `35`, forcing threshold `36`),
+and a `126`-point planar set (`W(7, 6)`) avoids all `7`-cups and `6`-caps (pure
+`(7-cup, 6-cap)` wall: max avoider `126`, forcing threshold `127`, i.e. `126/127`; under the
+`1`-pole Tóth–Valtr central-projection convention, reserving one extreme pole shifts the
+pole-inclusive counts by `+1` to `127` avoiders and forcing threshold `128`, i.e. `127/128`). -/
 theorem prong3_cup_cap_walls :
     (∀ n ∈ ({33, 34, 35} : Finset ℕ), ∃ P : Finset (ℝ × ℝ),
       P.card = n ∧ XDistinct P ∧ NoThreeCollinear P ∧ NoCup P 6 ∧ NoCap P 5) ∧

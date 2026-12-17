@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ErdosSzekeres33",
   "spec_module": "Challenge",
-  "sources_sha256": "15939ccbd5d02af7a1d6a9d1429e39ed0ae0e492607195465fe822b143f5e1ef",
+  "sources_sha256": "90fe58e6d0bfcc79aaaede7e5d3b368de8c4987531e09619d6be750636d44d22",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "pure-math",
@@ -244,5 +244,6 @@
       "kind": "nat_truncating_sub",
       "justification": "For n = 0 through 3 larger offsets truncate but a factor is already exactly zero. At four n−4 is zero. There are no distinct five-tuples in those cases, and all offsets are exact from five onward."
     }
-  ]
+  ],
+  "shipped_source_files": 13
 }

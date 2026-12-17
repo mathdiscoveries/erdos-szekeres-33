@@ -11,19 +11,121 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "ErdosSzekeres33/CupCapAndValtr.lean",
+      "source_sha256": "8dc5f0ae2c86d4bc11506f341c402f126a6e0f1e29690c6256ec9e3782bd2d93",
+      "source_lines": 1295,
+      "reader_sha256": "8dc5f0ae2c86d4bc11506f341c402f126a6e0f1e29690c6256ec9e3782bd2d93",
+      "reader_lines": 1295,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "87a37c5c0a8eb86d9882d330cac8f1bd4e8b7c08c05a40a7e48cfa599615e89e",
+      "dossier_code_sha256": "7bd9e2b31f58833261915872561d6673cb79a81937aa704ea4b94923559ee99c",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "mod_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ],
+        [
+          744,
+          false,
+          "decl_doc"
+        ],
+        [
+          765,
+          false,
+          "mod_doc"
+        ],
+        [
+          765,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ],
+        [
+          798,
+          false,
+          "decl_doc"
+        ],
+        [
+          805,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ErdosSzekeres33/fidelity.json",
       "source_sha256": "888502d6c803a7621576305d822f1cca78f568d497e1858de6bd1b725cc2d85e",
       "source_lines": 284,
-      "reader_sha256": "a583f85c95cb2e03a07f54d164ef3a2ee1b7828ebfda131b94944d2a7ed0c022",
-      "reader_lines": 248,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "7914b13df0a6dae2e01000b3785841aaf03f256601f198ceacf11d1aa818a797",
+      "reader_lines": 249,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ErdosSzekeres33/receipt.json",
-      "source_sha256": "374310103232a6692b61be976e72d7edbaa2b6347ff2ff43f054bc19a25a763f",
-      "source_lines": 4605,
-      "reader_sha256": "b5583a2efd6565d9255859b17f22346e7cdbbf73ebefea38fe1bb89b775b9e4c",
-      "reader_lines": 3894,
+      "source_sha256": "88daa139831b1e59df58fc7b6f5506311fd1ac8308f72b571ce1d90e27da9d0d",
+      "source_lines": 4616,
+      "reader_sha256": "f4768588e5aa86c0e999285007910a729b71c297332e91ca91b88ad4c03d0e33",
+      "reader_lines": 3895,
       "summary": "standalone reader metadata export"
     },
     {
