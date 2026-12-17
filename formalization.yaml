@@ -1,0 +1,518 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Convex-Layer Pruning, Orientation-Axiom Separations, and Cup-Cap Barriers for the Open Erdős-Szekeres Heptagon Problem"
+  description: >-
+    Lean 4 + Mathlib formalization for Erdős-Szekeres ES(7)=33. Conditionally
+    on a 33-point general-position 7-gon-free planar set (vacuous if
+    ES(7)=33 holds), proves 6 to 11 convex layers across 22,765 valid
+    compositions (10,121 with layers >= 3; 20,342,705 offset vectors;
+    3,748,896 eliminated at w_i=5), supporting-chord and far-chain visibility
+    bounds, and Valtr-style cluster bounds (assuming the outward-chain gluing
+    law in a common central-projection frame: m >= 4 clusters all >= 2 are
+    impossible; m = 3 gives <= 18 when all >= 2 and <= 28 with one singleton
+    and two >= 2). Proves Dumitru's reduced AX5 equals full Knuth AX5 for all
+    n (n(n-1)(n-2)(n-3)(n-4)/3 clauses), exact n=5,6 axiom hierarchies (2^20
+    systems at n=6), ES_T(4)=9, ES_{geo4}(5) >= 11 > 9, and planar witnesses
+    for ES(6) >= 17, ES(7) >= 33, avoiders of sizes 25 and 31, giving
+    N_force(7,5,6) >= 26 and N_force(7,6,7) >= 32, and cup-cap walls at 35
+    and 126. All 17 compared theorems: 0 sorry, standard axioms only. ES(7)=33
+    remains open. https://mathdiscoveries.org/results/erdos-szekeres-33
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "52C30", "05B35"]
+
+sources:
+  - title: "Convex-Layer Pruning, Orientation-Axiom Separations, and Cup-Cap Barriers for the Open Erdős-Szekeres Heptagon Problem"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/erdos-szekeres-33"
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original formalization establishing 17 compared theorems in Lean 4 +
+      Mathlib covering convex-layer pruning, zero-SAT sub-cube and Valtr
+      cluster eliminations, universal Reduced-AX5 = Full-AX5 equivalence, exact
+      n = 5 axiom hierarchy and ES_T(4) = 9, exact n = 6 axiom census over all
+      2^20 alternating triple systems, ES_{geo4}(5) >= 11 separation, and
+      explicit planar cup-cap and Erdős-Tuza-Valtr lower-bound constructions.
+      ES(7) = 33 itself remains open. AI systems generated and checked this
+      work. No human mathematician has yet refereed the proof.
+  - title: "Notes on the 33-point Erdős-Szekeres problem"
+    authors:
+      - "Bogdan Dumitru"
+    id: "https://arxiv.org/abs/2512.24061"
+    type: paper
+    location: "arXiv:2512.24061 (Dec 2025)"
+    relationship: background
+    note: >-
+      Introduces the convex-layer SAT encoding for (n, k) = (33, 7) with
+      geo4 + reduced AX5 clauses (p4 > p3, p5 > p3) and anchored offset
+      sub-cubes w_i, describing the symmetry-motivated reduced AX5 subset as a
+      relaxation used for performance.
+  - title: "On the Erdős-Tuza-Valtr Conjecture"
+    authors:
+      - "Jineon Baek"
+    id: "https://arxiv.org/abs/2206.04260"
+    type: paper
+    location: "European J. Combin. 124 (2025), 104085; arXiv:2206.04260"
+    relationship: background
+    note: >-
+      Establishes maximum avoider size M(k, 4, k) = C(k-1, 2) + 1 and forcing
+      threshold N_force(k, 4, k) = C(k-1, 2) + 2 (in particular M(7, 4, 7) = 16
+      and N_force(7, 4, 7) = 17);
+      cited only as background context in ErdosSzekeres33/BARRIERS.md because
+      this formalization proves the self-contained bound <= 28 < 33 in
+      thm1_4_strong_valtr_clusters (assuming the outward-chain gluing law in a
+      common central-projection frame) directly from cup-cap theory.
+  - title: "Axioms and Hulls"
+    authors:
+      - "Donald E. Knuth"
+    id: "https://doi.org/10.1007/3-540-55611-7"
+    type: book
+    location: "Lecture Notes in Computer Science 606, Springer (1992)"
+    relationship: background
+    note: >-
+      Defines Knuth CC-systems and the five-point transitivity axiom AX5.
+  - title: "Computer solution to the 17-point Erdős-Szekeres problem"
+    authors:
+      - "George Szekeres"
+      - "Lindsay Peters"
+    id: "https://doi.org/10.1017/S144618110000300X"
+    type: paper
+    location: "ANZIAM J. 48(2) (2006), 151-164"
+    relationship: background
+    note: >-
+      Establishes ES(6) = 17 via rank-3 signotope search.
+  - title: "A combinatorial problem in geometry"
+    authors:
+      - "Pál Erdős"
+      - "George Szekeres"
+    id: "https://zbmath.org/0012.27010"
+    type: paper
+    location: "Compositio Mathematica 2 (1935), 463-470"
+    relationship: background
+    note: >-
+      Poses the Happy Ending conjecture ES(k) = 2^(k-2) + 1 and proves the
+      monotone cup-cap theorem; this package proves the classical cup-cap upper
+      bound and classical sharp construction internally in ErdosSzekeres33/CupCapAndValtr.lean.
+  - title: "Note on the Erdős-Szekeres theorem"
+    authors:
+      - "Géza Tóth"
+      - "Pavel Valtr"
+    id: "https://doi.org/10.1007/PL00009363"
+    type: paper
+    location: "Discrete Comput. Geom. 19 (1998), 457-459"
+    relationship: background
+    note: >-
+      Introduces the central-projection reduction connecting outward chains in
+      mutually avoiding configurations to planar caps (this package assumes the
+      outward-chain gluing law rather than deriving it) and upper bounds.
+  - title: "Ramsey-remainder"
+    authors:
+      - "Paul Erdős"
+      - "Zsolt Tuza"
+      - "Pavel Valtr"
+    id: "https://doi.org/10.1006/eujc.1996.0045"
+    type: paper
+    location: "European J. Combin. 17(6) (1996), 519-532"
+    relationship: background
+    note: >-
+      Introduces the Erdős-Tuza-Valtr function (avoider size M(k, a, b) /
+      forcing threshold N_force(k, a, b) = M(k, a, b) + 1) and the classical
+      lower-bound block construction (for a + b >= k + 2, over x-distinct
+      general-position sets); this package proves the lower-bound construction internally
+      in ErdosSzekeres33/ETVWitnesses.lean.
+  - title: "On some extremum problems in elementary geometry"
+    authors:
+      - "Pál Erdős"
+      - "George Szekeres"
+    id: "https://zbmath.org/?q=an:0103.15502"
+    type: paper
+    location: "Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 3-4 (1960/1961), 53-62"
+    relationship: background
+    note: >-
+      Proves ES(k) >= 2^(k-2) + 1 and records Makai's classical 9-point bound
+      for convex pentagons. Makai is cited via this source and via Scheucher
+      (2021, Sec. 6), not read in an original; it enters only the paper's
+      Tier C context entry 9.
+  - title: "A combinatorial problem on convex n-gons"
+    authors:
+      - "J. D. Kalbfleisch"
+      - "J. G. Kalbfleisch"
+      - "R. G. Stanton"
+    id: "https://zbmath.org/?q=an:0223.52009"
+    type: paper
+    location: "Proc. Louisiana Conf. on Combinatorics, Graph Theory and Computing (1970), 180-188"
+    relationship: background
+    note: >-
+      Classical convex-layer case analysis proving ES(5) = 9 and excluding the
+      (4,3,1) and (3,3,2) 8-point decompositions; the supporting-chord
+      partition behind thm1_2_supporting_chord (paper Theorem 3) follows this
+      classical argument. The general-k (k >= 4) supporting-chord scope is
+      this package's.
+  - title: "On convex polygons determined by a finite planar set"
+    authors:
+      - "W. E. Bonnice"
+    id: "https://doi.org/10.1080/00029890.1974.11993658"
+    type: paper
+    location: "Amer. Math. Monthly 81 (1974), 749-752"
+    relationship: background
+    note: >-
+      Classical short convex-layer proof of ES(5) = 9 via the supporting-chord
+      partition behind thm1_2_supporting_chord (paper Theorem 3); the general-k
+      formalization scope is this package's.
+  - title: "Proof of Grünbaum's conjecture on the stretchability of certain arrangements of pseudolines"
+    authors:
+      - "Jacob E. Goodman"
+      - "Richard Pollack"
+    id: "https://doi.org/10.1016/0097-3165(80)90038-2"
+    type: paper
+    location: "J. Combin. Theory Ser. A 29 (1980), 385-390"
+    relationship: background
+    note: >-
+      Euclidean realizability (stretchability) of every rank-3 order type on
+      n <= 8 points, used only to identify the abstract classes of the
+      supporting n = 8 catalog (paper Remark 18, outside the 17-claim theorem
+      ledger) with Euclidean planar order types; not available in Mathlib.
+  - title: "Enumerating order types for small point sets with applications"
+    authors:
+      - "Oswin Aichholzer"
+      - "Franz Aurenhammer"
+      - "Hannes Krasser"
+    id: "https://doi.org/10.1023/A:1021231927255"
+    type: paper
+    location: "Order 19 (2002), 265-281"
+    relationship: background
+    note: >-
+      Enumerates all 3,315 unlabeled planar order types on n = 8 points,
+      supplying the background denominator for the supporting n = 8 catalog
+      (paper Remark 18, outside the 17-claim theorem ledger), kept distinct
+      from Goodman-Pollack stretchability and from our 77-class 5-gon-free
+      computation.
+  - title: "Finding largest convex subsets"
+    authors:
+      - "Václav Chvátal"
+      - "Gyula Klincsek"
+    id: "https://zbmath.org/?q=an:0474.52004"
+    type: paper
+    location: "Congr. Numer. 29 (1980), 453-460"
+    relationship: background
+    note: >-
+      Convex-subset dynamic programming context for the ten supporting 16- and
+      32-point layer-realization examples (paper Remark 19, outside the
+      17-claim theorem ledger); the companion archive's census script
+      implements an exact integer quartic radial-order extension DP, not
+      their cubic slope sweep.
+  - title: "Sweeps, arrangements and signotopes"
+    authors:
+      - "Stefan Felsner"
+      - "Helmut Weil"
+    id: "https://doi.org/10.1016/S0166-218X(00)00232-8"
+    type: paper
+    location: "Discrete Appl. Math. 109 (2001), 67-94"
+    relationship: background
+    note: >-
+      Correspondence between rank-3 signotopes and Euclidean pseudoline
+      arrangements used in the paper's Tier C context entry; cited via
+      Bergold et al. (2022/2023, Sec. 2), not read in the original.
+  - title: "An improved upper bound for the Erdős-Szekeres conjecture"
+    authors:
+      - "Hossein Nassajian Mojarrad"
+      - "Georgios Vlachos"
+    id: "https://arxiv.org/abs/1510.06255"
+    type: paper
+    location: "Discrete Comput. Geom. 56(1) (2016), 165-180; arXiv:1510.06255"
+    relationship: background
+    note: "Best peer-reviewed finite upper bound ES(7) <= 113."
+  - title: "On the Erdős-Szekeres convex polygon problem"
+    authors:
+      - "Andrew Suk"
+    id: "https://arxiv.org/abs/1604.08657"
+    type: paper
+    location: "J. Amer. Math. Soc. 30(4) (2017), 1047-1053; arXiv:1604.08657"
+    relationship: background
+    note: "Asymptotic upper bound ES(k) <= 2^(k + O(k^(2/3) log k))."
+  - title: "Two extensions of the Erdős-Szekeres problem"
+    authors:
+      - "Andreas Holmsen"
+      - "Hossein Nassajian Mojarrad"
+      - "János Pach"
+      - "Gábor Tardos"
+    id: "https://arxiv.org/abs/1710.11415"
+    type: paper
+    location: "J. Eur. Math. Soc. 22(12) (2020), 3981-3995; arXiv:1710.11415"
+    relationship: background
+    note: "Asymptotic upper bound ES(k) <= 2^(k + O(sqrt(k log k)))."
+  - title: "Topological drawings meet classical theorems from convex geometry"
+    authors:
+      - "Helena Bergold"
+      - "Stefan Felsner"
+      - "Manfred Scheucher"
+      - "Felix Schröder"
+      - "Raphael Steiner"
+    id: "https://arxiv.org/abs/2005.12568"
+    type: paper
+    location: "Discrete Comput. Geom. 70(3) (2022/2023), 1121-1143; arXiv:2005.12568"
+    relationship: background
+    note: >-
+      Introduces generalized signotopes (geo4, Tier A) and enumerates 544 at
+      n = 5 and 173,128 at n = 6 (Table 3, matching OEIS A328377).
+  - title: "Topological drawings meet classical theorems from convex geometry (published DOI record)"
+    authors:
+      - "Helena Bergold"
+      - "Stefan Felsner"
+      - "Manfred Scheucher"
+      - "Felix Schröder"
+      - "Raphael Steiner"
+    id: "https://doi.org/10.1007/s00454-022-00408-6"
+    type: paper
+    location: "Discrete Comput. Geom. 70(3) (2023), 1121-1143"
+    relationship: background
+    note: >-
+      Journal DOI counterpart of arXiv:2005.12568 introducing generalized signotopes
+      (geo4, Table 3 counts 544 at n = 5 and 173,128 at n = 6).
+  - title: "A SAT attack on higher dimensional Erdős-Szekeres numbers"
+    authors:
+      - "Manfred Scheucher"
+    id: "https://arxiv.org/abs/2105.08406"
+    type: paper
+    location: "Extended Abstracts EuroComb 2021, Trends in Mathematics, 103-110; arXiv:2105.08406"
+    relationship: background
+    note: "SAT encodings for signotope and Erdős-Szekeres problems."
+  - title: "Happy ending: an empty hexagon in every set of 30 points"
+    authors:
+      - "Marijn J. H. Heule"
+      - "Manfred Scheucher"
+    id: "https://arxiv.org/abs/2403.00737"
+    type: paper
+    location: "Proc. TACAS 2024, LNCS 14570 (2024), 61-80; arXiv:2403.00737"
+    relationship: background
+    note: "Fast SAT proofs for ES(6) = 17 and the empty hexagon number h(6) = 30 (external background paper; not pinned in this repository)."
+  - title: "Unavoidable patterns in complete simple topological graphs"
+    authors:
+      - "Andrew Suk"
+      - "Ji Zeng"
+    id: "https://arxiv.org/abs/2204.04293"
+    type: paper
+    location: "Discrete Comput. Geom. 73(1) (2025), 79-91; arXiv:2204.04293"
+    relationship: background
+    note: >-
+      Improves the size of the unavoidable k-gon or twisted-drawing pattern in
+      complete simple topological graphs. Related work on drawings; no result
+      of this formalization depends on it.
+  - title: "Unavoidable patterns in complete simple topological graphs (published DOI record)"
+    authors:
+      - "Andrew Suk"
+      - "Ji Zeng"
+    id: "https://doi.org/10.1007/s00454-024-00658-6"
+    type: paper
+    location: "Discrete Comput. Geom. 73(1) (2025), 79-91"
+    relationship: background
+    note: >-
+      Journal DOI counterpart of arXiv:2204.04293 on unavoidable patterns in
+      complete simple topological graphs (related work on drawings; no result
+      of this formalization depends on it).
+  - title: "Holes in convex and simple drawings"
+    authors:
+      - "Helena Bergold"
+      - "Joachim Orthaber"
+      - "Manfred Scheucher"
+      - "Felix Schröder"
+    id: "https://arxiv.org/abs/2409.01723"
+    type: paper
+    location: "J. Graph Algorithms Appl. 29(3) (2025), 23-38; arXiv:2409.01723"
+    relationship: background
+    note: >-
+      Empty hexagons in large convex drawings and the twisted drawing T_n with
+      no 5-gon. Related work on drawings; no result of this formalization
+      depends on it.
+  - title: "Holes in convex and simple drawings (published DOI record)"
+    authors:
+      - "Helena Bergold"
+      - "Joachim Orthaber"
+      - "Manfred Scheucher"
+      - "Felix Schröder"
+    id: "https://doi.org/10.7155/jgaa.v29i3.2999"
+    type: paper
+    location: "J. Graph Algorithms Appl. 29(3) (2025), 23-38"
+    relationship: background
+    note: >-
+      Journal DOI counterpart of arXiv:2409.01723 on empty hexagons in large
+      convex drawings and the twisted drawing T_n (related work on drawings; no
+      result of this formalization depends on it).
+  - title: "Combinatorial geometry of Erdős-Szekeres type problems: SAT/ASP modeling and linear subreduction"
+    authors:
+      - "V. Koshelev"
+      - "A. Koshka"
+    id: "https://arxiv.org/abs/2604.20120"
+    type: paper
+    location: "arXiv:2604.20120 (2026)"
+    relationship: background
+    note: >-
+      SAT and ASP models of Erdős-Szekeres variants over rank-3 signotopes,
+      with an SMT search for a geometric realization (Sec. 5.2). Related work;
+      no result of this formalization depends on it.
+  - title: "Erdős-Szekeres: Upper Bounds for Convex Heptagons and Octagons"
+    authors:
+      - "Michael Schroeder"
+    id: "https://doi.org/10.5281/zenodo.22842891"
+    type: paper
+    location: "Zenodo preprint, Sept. 19, 2026 (unrefereed)"
+    relationship: background
+    note: >-
+      Unrefereed preprint reporting M(7, 5, 6) = 25 (forcing threshold
+      N_force(7, 5, 6) = 26, distinct abscissae, general position) and
+      ES(7) <= 81 via Lean finite checks using native evaluation. Background
+      literature context only; no theorem of this formalization depends on it
+      (a frozen explanatory comment in ErdosSzekeres33/ETVWitnesses.lean
+      predates this preprint, as documented in ErdosSzekeres33/BARRIERS.md).
+  - title: "Seventy-Two Points Force a Convex Heptagon"
+    authors:
+      - "Ali Uyar"
+    id: "https://doi.org/10.5281/zenodo.25128413"
+    type: paper
+    location: "Zenodo preprint v2, Dec. 12, 2026 (unrefereed)"
+    relationship: background
+    note: >-
+      Unrefereed preprint reporting ES(7) <= 72 with an accompanying Lean
+      proof. Background literature context only; no theorem of this
+      formalization depends on it.
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.22842891"
+    relationship: independent
+    note: >-
+      Unrefereed Sept. 2026 preprint by Michael Schroeder reporting
+      M(7, 5, 6) = 25 (forcing threshold 26, distinct abscissae, general
+      position) and ES(7) <= 81 with Lean finite checks using native
+      evaluation. Independent in scope and trust model: this package proves
+      pure-kernel (0 native_decide) structural convex-layer pruning bounds,
+      universal Reduced-AX5 = Full-AX5 equivalence, n = 5 and n = 6 axiom
+      hierarchies, ES_{geo4}(5) >= 11, and cup-cap / ETV lower-bound witnesses
+      (M(7, 5, 6) >= 25, M(7, 6, 7) >= 31).
+  - id: "https://doi.org/10.5281/zenodo.25128413"
+    relationship: independent
+    note: >-
+      Unrefereed Dec. 2026 preprint (v2) by Ali Uyar reporting ES(7) <= 72
+      with a Lean formalization. Independent in scope: this package proves
+      pure-kernel structural convex-layer pruning, orientation-axiom
+      equivalences and separations, and planar cup-cap / ETV lower-bound
+      obstructions targeting ES(7) = 33 rather than finite upper bounds for
+      ES(7).
+
+status:
+  scope: >-
+    Proved in Lean 4 + Mathlib with standard axioms only (zero sorry in
+    Solution.lean and the ErdosSzekeres33 library, zero native_decide). Coverage by this package's Palomar comparison: all 17
+    numbered claims in the paper correspond to the 17 compared theorems in
+    Challenge.lean, proved in Solution.lean and backed by
+    ErdosSzekeres33/*.lean and ErdosSzekeres33/Verify.lean (17/17 compared).
+    The supporting n = 8 77-order-type catalog (paper Remark 18, separating
+    Goodman-Pollack realizability and the Aichholzer-Aurenhammer-Krasser
+    3,315 denominator from the external signotope extension and orbit
+    classification) and the ten supporting 16-/32-point Z^2 layer examples
+    (paper Remark 19) are both outside the 17-claim theorem ledger and
+    documented in ErdosSzekeres33/BARRIERS.md. ES(7) = 33 itself remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems (spec and proof authoring) paired with local and cloud Lean 4 kernel checking (lake build, ErdosSzekeres33/Verify.lean), with independent Palomar Comparator verification running after submission; raw prompt/session transcripts are unrecorded in this public archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, and Lean 4 formalization, while mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local sandboxed seats"
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and ErdosSzekeres33/Verify.lean axiom checks) performed mechanical proof checking and independent Palomar Comparator verification runs after submission. Specific AI model identities/versions and raw prompt/session logs are unrecorded in this public archive. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 17 compared theorems (all 17 numbered paper claims). The supporting n = 8 77-order-type catalog (paper Remark 18) and ten supporting 16-/32-point Z^2 layer examples (paper Remark 19) are outside the 17-claim theorem ledger and outside Lean scope, as are background literature bounds (Baek's M(7,4,7) = 16 refinement and the unrefereed 2026 Zenodo preprints of Schroeder and Uyar; a frozen comment in ETVWitnesses.lean predates Schroeder's preprint), all documented in ErdosSzekeres33/BARRIERS.md."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 17 compared theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved in
+    Solution.lean and the 262 audited ErdosSzekeres33 library theorems and
+    lemmas listed in ErdosSzekeres33/Verify.lean (zero sorry in Solution.lean
+    and the audited library, zero native_decide, standard axioms only);
+    comparator.json restricts all 17 compared theorems to the standard axioms,
+    and Palomar submission and Comparator verification of Solution.lean against
+    Challenge.lean are pending. An automated statement-fidelity assessment
+    mapped the 17 formal Lean theorem statements and the 53 trusted definitions
+    (planar orientations, general position, convex layers, cups and caps,
+    central projection, Valtr cluster frames, alternating sign maps and their n = 5 and n = 6
+    bitmask encodings, geo4,
+    Knuth AX5, CC-systems, rank-3 signotopes, and normalized SAT clauses)
+    against their informal mathematical statements; the pinned
+    ErdosSzekeres33/fidelity.json records the claim-mapping ledger, 7
+    hypothesis-satisfiability witness references plus the 8th
+    conditional-on-open-problem equivalence thm1_1_layer_bounds_conditional
+    (ErdosSzekeres33/Sanity.lean), and 9 domain/arithmetic guard signoffs
+    (internal auditor session entries and raw verdicts are omitted from public
+    exports). No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "ErdosSzekeres33Challenge"
+  theorems:
+    - name: "thm1_1_layer_bounds"
+      informal: "Paper Theorem 1 (Lean label Theorem 1.1 Part 1; conditional on a putative 33-point 7-gon-free configuration; vacuous if ES(7) = 33 holds): Every 33-point general-position 7-gon-free planar set has between 6 and 11 convex layers forming a valid layer signature."
+    - name: "thm1_1_census_33"
+      informal: "Paper Theorem 2 (Lean label Theorem 1.1 Part 2): Exact semantic census of valid 33-point 7-gon-free layer compositions (22,765 total; 10,121 with all layers >= 3; 6,792 and 15,026 with inner 6-gons; 20,342,705 Dumitru sub-cubes; 3,748,896 eliminated at w_i = 5)."
+    - name: "thm1_2_supporting_chord"
+      informal: "Paper Theorem 3 (Lean label Theorem 1.2 Part 1): For k >= 4, in every general-position k-gon-free finite planar set, the line through any two distinct non-outer points partitions the outer convex layer into strict sides A+ and A- with |A+| + |A-| = |A| and 1 <= |A+|, |A-| <= k - 3."
+    - name: "thm1_2_far_chain_visibility"
+      informal: "Paper Theorem 4 (Lean label Theorem 1.2 Part 2): For k >= 4, m >= 3, 1 <= w <= m - 2, a general-position k-gon-free finite planar set P, and an injective CCW convex m-gon b in P \\ outerLayer P, the outer subset AW seeing only the last w edges satisfies |AW| + (m + 1 - w) <= k - 1."
+    - name: "cor1_3_w5_ax5_forces_7gon"
+      informal: "Paper Corollary 5 (Lean label Corollary 1.3 Part 1): For every alternating sign map on Fin 7, full Knuth AX5 and Dumitru's 29 fixed w_i = 5 wedge signs force all 6 remaining increasing triples positive and Finset.univ to be a convex 7-gon."
+    - name: "cor1_3_64_completions"
+      informal: "Paper Proposition 6 (Lean label Corollary 1.3 Part 2): Exhaustive 2^6 = 64 completion audit at w_i = 5 (40 geo4, 39 7-gon-free geo4, 1 geo4 + AX5, 0 7-gon-free geo4 + AX5) plus existence of an R^2 realization of the ++-+ cyclic 4-tuple (witnessed by integer coordinates in the proof)."
+    - name: "thm1_4_strong_valtr_clusters"
+      informal: "Paper Theorem 7 (Lean label Theorem 1.4): Strong Valtr-style cluster elimination assuming (not deriving) the outward-chain gluing law sum |C_t| <= 6 in a common central-projection frame (m >= 4 all >= 2 impossible; m = 3 all >= 2 forces <= 18; m = 3 one singleton and two >= 2 forces <= 28, all < 33)."
+    - name: "thm2_1_reduced_ax5_equiv_full"
+      informal: "Paper Theorem 8 (Lean label Theorem 2.1 Part 1): For all n and all alternating sign maps, Dumitru's reduced AX5 (p3 < p4, p3 < p5) is logically equivalent to full Knuth AX5."
+    - name: "thm2_1_clause_set_and_count"
+      informal: "Paper Theorem 9 (Lean label Theorem 2.1 Part 2): For all n, the reduced and full normalized 6-literal AX5 SAT clause sets are identical and have exact cardinality n(n-1)(n-2)(n-3)(n-4)/3 (40 at n = 5, 240 at n = 6)."
+    - name: "thm2_2_axiom_hierarchy_n5"
+      informal: "Paper Theorem 10 (Lean label Theorem 2.2 Part 1): Exact n = 5 axiom hierarchy counts across all 2^10 = 1,024 labeled increasing-triple assignments (544 geo4, 384 AX5, 264 CC-systems, 62 rank-3 signotopes, 80 4-gon-free Tier-0, 0 4-gon-free geo4, 0 4-gon-free AX5)."
+    - name: "prop16_signMap6OfMask_bijective"
+      informal: "Paper Proposition 16 (Lean label Proposition 16 Part 1a): The bitmask encoding signMap6OfMask (one bit per increasing triple of Fin 6) yields an alternating sign map for every one of the 2^20 masks, and every alternating sign map on Fin 6 agrees on pairwise-distinct triples with exactly one mask."
+    - name: "prop16_n6_axiom_census"
+      informal: "Paper Proposition 17 (Lean label Proposition 16 Part 1b): Exact n = 6 axiom census across all 2^20 = 1,048,576 alternating triple systems on Fin 6 (173,128 geo4, 23,808 AX5, 11,904 CC-systems, 908 rank-3 signotopes)."
+    - name: "thm2_2_es_geo4_4_le_5"
+      informal: "Paper Corollary 11 (Lean label Theorem 2.2 Part 2a): Every alternating geo4 triple system on 5 points contains a convex 4-gon (ES_{geo4}(4) <= 5)."
+    - name: "thm2_2_es_ax5_4_le_5"
+      informal: "Paper Corollary 12 (Lean label Theorem 2.2 Part 2b): Every alternating AX5 triple system on 5 points contains a convex 4-gon (ES_{AX5}(4) <= 5)."
+    - name: "thm2_2_es_tier0_4_exact"
+      informal: "Paper Theorem 13 (Lean label Theorem 2.2 Part 3): Exact Tier-0 Erdős-Szekeres threshold ES_T(4) = 9 (explicit 8-point 4-gon-free witness and universal 9-point upper bound)."
+    - name: "thm2_3_es_geo4_5_ge_11"
+      informal: "Paper Theorem 14 (Lean label Theorem 2.3): Existence of alternating geo4-valid 5-gon-free sign maps on Fin 9 (50 convex 4-subsets) and Fin 10 (82 convex 4-subsets), proving ES_{geo4}(5) >= 11 > 9."
+    - name: "prong3_cup_cap_and_etv_bounds"
+      informal: "Paper Theorem 15 (Lean label Prong 3): Existence of R^2 x-distinct general-position sets certifying cup-cap walls (33, 34, 35 points avoiding 6-cup/5-cap; 126 points avoiding 7-cup/6-cap), 25- and 31-point (7-gon, cap, cup)-free sets (avoider lower bounds M(7,5,6) >= 25, M(7,6,7) >= 31 and forcing lower bounds N_force(7,5,6) >= 26, N_force(7,6,7) >= 32; the Lean docstrings use N for the avoiding-set sizes 25 and 31, one less than the forcing thresholds), and 16- and 32-point witnesses for ES(6) >= 17, ES(7) >= 33."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

@@ -1,0 +1,119 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Convex-Layer Pruning, Orientation-Axiom Separations, and Cup-Cap Barriers for the Open Erdős-Szekeres Heptagon Problem",
+  "description": "Lean 4 + Mathlib formalization of structural pruning bounds, exact convex-layer censuses, orientation-axiom equivalences and separations, and planar lower-bound obstructions targeting the Erdős-Szekeres convex heptagon problem ES(7) = 33. Conditionally on a putative 33-point general-position 7-gon-free planar set (vacuous if ES(7) = 33 holds), proves 6 to 11 convex layers across exactly 22,765 valid compositions (10,121 with all layers >= 3; 20,342,705 Dumitru non-zero sub-cubes; 3,748,896 eliminated at w_i = 5), establishes supporting-chord (for k >= 4 in general position) and far-chain visibility inequalities and strong Valtr-style cluster bounds (assuming rather than deriving the outward-chain gluing law in a common central-projection frame: m >= 4 clusters all of size >= 2 are impossible; m = 3 gives <= 18 points when all three have size >= 2 and <= 28 points when one cluster is a singleton and two have size >= 2), proves exact equivalence and clause-set identity (cardinality n(n-1)(n-2)(n-3)(n-4)/3) between Dumitru's reduced AX5 and full Knuth AX5 for all n, determines the exact n = 5 and n = 6 orientation-axiom hierarchies (all 2^20 alternating triple systems at n = 6) and Tier-0 threshold ES_T(4) = 9, separates ES_{geo4}(5) >= 11 > 9 via 9- and 10-point certificates, and certifies x-distinct planar witnesses for ES(6) >= 17, ES(7) >= 33, avoiders of sizes 25 and 31, giving N_force(7,5,6) >= 26 and N_force(7,6,7) >= 32, and monotone cup-cap walls at 35 and 126 (reproving the classical 1935 Erdős-Szekeres cup-cap construction and 1996 Erdős-Tuza-Valtr block construction in Lean). Coverage by this package's Palomar comparison: 17 compared theorems in Solution.lean proved with zero sorry, zero native_decide, and standard axioms only. ES(7) = 33 itself remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "discrete geometry",
+    "math.CO",
+    "math.MG",
+    "MSC 2020: 52C10",
+    "MSC 2020: 52C30",
+    "MSC 2020: 05B35"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2512.24061",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2206.04260",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/3-540-55611-7",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S144618110000300X",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/PL00009363",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/eujc.1996.0045",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00029890.1974.11993658",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0097-3165(80)90038-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0166-218X(00)00232-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-022-00408-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-024-00658-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7155/jgaa.v29i3.2999",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2204.04293",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2409.01723",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2604.20120",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1023/A:1021231927255",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.22842891",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25128413",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosSzekeres33Challenge.thm1_1_layer_bounds",
+    "ErdosSzekeres33Challenge.thm1_1_census_33",
+    "ErdosSzekeres33Challenge.thm1_2_supporting_chord",
+    "ErdosSzekeres33Challenge.thm1_2_far_chain_visibility",
+    "ErdosSzekeres33Challenge.cor1_3_w5_ax5_forces_7gon",
+    "ErdosSzekeres33Challenge.cor1_3_64_completions",
+    "ErdosSzekeres33Challenge.thm1_4_strong_valtr_clusters",
+    "ErdosSzekeres33Challenge.thm2_1_reduced_ax5_equiv_full",
+    "ErdosSzekeres33Challenge.thm2_1_clause_set_and_count",
+    "ErdosSzekeres33Challenge.thm2_2_axiom_hierarchy_n5",
+    "ErdosSzekeres33Challenge.prop16_signMap6OfMask_bijective",
+    "ErdosSzekeres33Challenge.prop16_n6_axiom_census",
+    "ErdosSzekeres33Challenge.thm2_2_es_geo4_4_le_5",
+    "ErdosSzekeres33Challenge.thm2_2_es_ax5_4_le_5",
+    "ErdosSzekeres33Challenge.thm2_2_es_tier0_4_exact",
+    "ErdosSzekeres33Challenge.thm2_3_es_geo4_5_ge_11",
+    "ErdosSzekeres33Challenge.prong3_cup_cap_and_etv_bounds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

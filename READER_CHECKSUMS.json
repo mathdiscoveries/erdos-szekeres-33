@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "c0c2a29d6a7314584a934cbda0c1311c13a24daf16042219736e059002552acc",
+      "source_lines": 104,
+      "reader_sha256": "36d3f471b21abae42c577a2247ed029169ef04c337e2558d9c7389a0e217c244",
+      "reader_lines": 119,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ErdosSzekeres33/fidelity.json",
+      "source_sha256": "888502d6c803a7621576305d822f1cca78f568d497e1858de6bd1b725cc2d85e",
+      "source_lines": 284,
+      "reader_sha256": "a583f85c95cb2e03a07f54d164ef3a2ee1b7828ebfda131b94944d2a7ed0c022",
+      "reader_lines": 248,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ErdosSzekeres33/receipt.json",
+      "source_sha256": "374310103232a6692b61be976e72d7edbaa2b6347ff2ff43f054bc19a25a763f",
+      "source_lines": 4605,
+      "reader_sha256": "b5583a2efd6565d9255859b17f22346e7cdbbf73ebefea38fe1bb89b775b9e4c",
+      "reader_lines": 3894,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "78c688b7f9986754fd04dbfbe4f1a1114288340b7e84065d8ad1d7e4813446bc",
+      "source_lines": 71,
+      "reader_sha256": "3edc54705f0e35a393e76072325a4edcb8a775a6183e25d014d9a1181c3003c1",
+      "reader_lines": 73,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "a6be52e53d07607d0163a5efcd20cbb55c93080520aaca2514aa62e63a7f7ca9",
+      "source_lines": 518,
+      "reader_sha256": "219bc6a37ae3ce704dd8eebd386a646c92633a5f0d237344c922712e8978c2b3",
+      "reader_lines": 518,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

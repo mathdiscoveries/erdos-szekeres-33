@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "target": "ErdosSzekeres33",
+  "spec_module": "Challenge",
+  "sources_sha256": "15939ccbd5d02af7a1d6a9d1429e39ed0ae0e492607195465fe822b143f5e1ef",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "open_problems": [
+    {
+      "lean_def": "ErdosSzekeres33Challenge.ES7Conjecture",
+      "source_quote": "Every 33-point general-position finite subset of ℝ² contains a convex 7-gon.",
+      "lean_statement_sha256": "59e2e7dba46c19b2f969d71e968a9df9ff2ba5164512abbb78e5ede702a1a799",
+      "open_citation": "Erdős & Szekeres (1935); Szekeres & Peters (2006, doi:10.1017/S144618110000300X); Dumitru (2025, arXiv:2512.24061)"
+    }
+  ],
+  "external_hypotheses": [],
+  "scope": {
+    "axiom_reports": 279,
+    "specification_definitions": 53,
+    "compared_theorems": 17,
+    "supporting": 262,
+    "note": "Challenge.lean states 17 compared theorems and 53 definitions (including ES7Conjecture). Verify.lean issues 279 standalone #print axioms queries: 262 for public theorems and lemmas in the ErdosSzekeres33 library and 17 for the compared Challenge theorems as proved in Solution.lean; public definitions and helper definitions lack standalone queries and are not counted in axiom_reports. Proof bodies and kernel build receipts were not visible to this blind statement-fidelity seat."
+  },
+  "out_of_scope_note": "The only registered open problem in the ledger is resolution of ES(7) = 33. The n = 6 census across 1,048,576 masks is a compared theorem.",
+  "claims": [
+    {
+      "claim_id": "thm1_1_layer_bounds",
+      "informal_statement": "Every 33-point general-position 7-gon-free finite planar point set P ⊂ ℝ² has a convex-layer sequence convexLayerSizes P satisfying ValidLayerSignature 33 7 (convexLayerSizes P) with 6 ≤ (convexLayerSizes P).length ≤ 11.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm1_1_layer_bounds",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "1b4e0e70768e3d133bf1a8fcdd6ded98186a4f731db917b10d949cea7c70a365",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "ErdosSzekeres33Sanity.thm1_1_layer_bounds_conditional",
+      "open_problem": "ErdosSzekeres33Challenge.ES7Conjecture"
+    },
+    {
+      "claim_id": "thm1_1_census_33",
+      "informal_statement": "There exists a finite set S of lists of natural numbers containing precisely all lists L satisfying ValidLayerSignature 33 7 L, such that: S has size 22,765 with layer-count breakdown (56, 2254, 9584, 8893, 1912, 66) for lengths r = 6..11; 10,121 compositions in S have all layers ≥ 3 with breakdown (56, 1918, 5328, 2598, 220, 1) for r = 6..11; 6,792 of the all-layers-≥-3 compositions and 15,026 of all compositions in S contain an inner 6-gon; the sum of dumitruSubcubes L over all-layers-≥-3 compositions in S is 20,342,705; and the sum of (dumitruSubcubes L - survivingSubcubes L) over all-layers-≥-3 compositions in S is 3,748,896.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm1_1_census_33",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "6340a5417379a5e2b0dcf347130d02e33cea78ab8c0c81cda168d63e7e542629"
+    },
+    {
+      "claim_id": "thm1_2_supporting_chord",
+      "informal_statement": "For every k ≥ 4, every general-position k-gon-free finite planar point set P ⊂ ℝ², and any two distinct interior points u, v ∈ P \\ outerLayer P, the line through u and v partitions A = outerLayer P into Apos = {x ∈ A : 0 < orient2d u v x} and Aneg = {x ∈ A : orient2d u v x < 0} satisfying |Apos| + |Aneg| = |A|, 1 ≤ |Apos| ≤ k - 3, and 1 ≤ |Aneg| ≤ k - 3.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm1_2_supporting_chord",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.thm1_2_supporting_chord_nonvacuous",
+      "lean_statement_sha256": "af6b7c2459f9b5e5e13f596998bc5b807cf65e3b3547a3adcd12876b64cbbdef"
+    },
+    {
+      "claim_id": "thm1_2_far_chain_visibility",
+      "informal_statement": "For every k ≥ 4, m ≥ 3, 1 ≤ w ≤ m - 2, every general-position k-gon-free finite planar point set P ⊂ ℝ², and every injective map b : Fin m → P \\ outerLayer P forming a CCW strictly convex m-gon (for every t with t + 1 < m and every s ≠ t, t + 1, 0 < orient2d (b t) (b (t + 1)) (b s)), letting c = m + 1 - w and AW be the subset of outerLayer P lying strictly to the left of every edge b(t) → b(t + 1) with t + 1 < c, we have |AW| + c ≤ k - 1.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm1_2_far_chain_visibility",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.thm1_2_far_chain_visibility_nonvacuous",
+      "lean_statement_sha256": "cfc44119e2247138be20ae27930e85ccdd86a9c6d5abef9662e4fbd2eb1ccdd1"
+    },
+    {
+      "claim_id": "cor1_3_w5_ax5_forces_7gon",
+      "informal_statement": "Every alternating triple system χ on Fin 7 satisfying full Knuth AX5 and Dumitru's 29 fixed w_i = 5 unit clauses satisfies χ 0 x y = true for all 2 ≤ x < y ≤ 5 and makes Finset.univ a convex 7-gon in χ.",
+      "lean_theorem": "ErdosSzekeres33Challenge.cor1_3_w5_ax5_forces_7gon",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.cor1_3_w5_ax5_forces_7gon_nonvacuous",
+      "lean_statement_sha256": "d3b58c6bc69ec7ce50e405ade46ed361d58891eaccf79a1ddd73e3dc3aca9e3b"
+    },
+    {
+      "claim_id": "cor1_3_64_completions",
+      "informal_statement": "Among the 64 alternating completions w5Completion m of the 6 free triples at w_i = 5: exactly 40 satisfy geo4, 39 satisfy geo4 without making Finset.univ a convex 7-gon, 1 satisfies both geo4 and full AX5, and 0 satisfy geo4 and full AX5 without making Finset.univ a convex 7-gon; moreover, there exist four points a, s, t, t' ∈ ℝ² with orient2d a s t > 0, orient2d s t t' > 0, orient2d t t' a < 0, and orient2d t' a s > 0.",
+      "lean_theorem": "ErdosSzekeres33Challenge.cor1_3_64_completions",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "d4882039d820791542e62db1f0fde4b6f85d6bf43e5f3929ef45d809c03a2156"
+    },
+    {
+      "claim_id": "thm1_4_strong_valtr_clusters",
+      "informal_statement": "Let A : Fin m → Finset (ℝ × ℝ) be pairwise disjoint nonempty planar clusters whose union avoids convex 7-gons, such that every cluster of size ≥ 2 lies in an adapted Valtr cluster frame against the union of the remaining clusters and every family of nonempty outward chains C_t in A_t satisfies ∑ |C_t| ≤ 6. Then: (i) m ≥ 4 with every cluster of size ≥ 2 is impossible; (ii) if m = 3 and every cluster has size ≥ 2, then |⋃ A_t| ≤ 18; and (iii) if m = 3 with one singleton cluster and two clusters of size ≥ 2, then |⋃ A_t| ≤ 28.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm1_4_strong_valtr_clusters",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.thm1_4_strong_valtr_clusters_nonvacuous",
+      "lean_statement_sha256": "ec897d840e7995f53844475d0435f2ee915eca8737dc33270c912f8887a19278"
+    },
+    {
+      "claim_id": "thm2_1_reduced_ax5_equiv_full",
+      "informal_statement": "For every natural number n and every alternating triple system χ on Fin n, SatisfiesAX5Reduced χ holds if and only if SatisfiesAX5Full χ holds.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_1_reduced_ax5_equiv_full",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.thm2_1_reduced_ax5_equiv_full_nonvacuous",
+      "lean_statement_sha256": "1361eca42af426dcc78a2bb65f01c5b3e609267e999b339f4f2e86b86692499e"
+    },
+    {
+      "claim_id": "thm2_1_clause_set_and_count",
+      "informal_statement": "For every natural number n, the normalized SAT clause sets reducedAX5Clauses n and fullAX5Clauses n are equal, and reducedAX5Clauses n has exact cardinality n * (n - 1) * (n - 2) * (n - 3) * (n - 4) / 3 (in natural-number arithmetic, where the numerator is divisible by 3 for all n).",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_1_clause_set_and_count",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "b9902e33a029852234101dfc9ab8d7e5d49a25a4b15aacc87e0bfeb12445af40"
+    },
+    {
+      "claim_id": "thm2_2_axiom_hierarchy_n5",
+      "informal_statement": "Across all 2^10 = 1,024 alternating triple systems signMap5OfMask m on Fin 5: 544 satisfy geo4, 384 satisfy full AX5, 264 are Knuth CC-systems, 62 are rank-3 signotopes, 80 contain no convex 4-gon, 0 satisfy geo4 with no convex 4-gon, and 0 satisfy full AX5 with no convex 4-gon.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_2_axiom_hierarchy_n5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "8aecf3f9230ebce024fc15816b8b52b6b43847b984ff7f6af00a2498e7c7952f"
+    },
+    {
+      "claim_id": "prop16_signMap6OfMask_bijective",
+      "informal_statement": "For every mask m ∈ Fin 1048576, signMap6OfMask m is an alternating triple system on Fin 6; and for every alternating triple system χ on Fin 6 there is exactly one mask m ∈ Fin 1048576 such that signMap6OfMask m a b c = χ a b c for all pairwise-distinct a, b, c ∈ Fin 6.",
+      "lean_theorem": "ErdosSzekeres33Challenge.prop16_signMap6OfMask_bijective",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "3677cc58aeb2ef8c5e05c238c77ac57aed6c33ea56675d00f119dfc5ed3900a7"
+    },
+    {
+      "claim_id": "prop16_n6_axiom_census",
+      "informal_statement": "Across all 2^20 = 1,048,576 alternating triple systems signMap6OfMask m on Fin 6: 173,128 satisfy geo4, 23,808 satisfy full AX5, 11,904 are Knuth CC-systems, and 908 are rank-3 signotopes.",
+      "lean_theorem": "ErdosSzekeres33Challenge.prop16_n6_axiom_census",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "55d9cd0dcc3e345050b511345281bdcd65822aa0a6ce576f9d7b12ca7554a54d"
+    },
+    {
+      "claim_id": "thm2_2_es_geo4_4_le_5",
+      "informal_statement": "Every alternating triple system χ on Fin 5 satisfying geo4 contains a convex 4-gon (¬ NoConvexKGonChirotope χ 4).",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_2_es_geo4_4_le_5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.thm2_2_es_geo4_4_le_5_nonvacuous",
+      "lean_statement_sha256": "7e62dc057bf3a9b3820f9b74b93d8c19dfdecea641ade22341d4e7dcd193df41"
+    },
+    {
+      "claim_id": "thm2_2_es_ax5_4_le_5",
+      "informal_statement": "Every alternating triple system χ on Fin 5 satisfying full AX5 contains a convex 4-gon (¬ NoConvexKGonChirotope χ 4).",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_2_es_ax5_4_le_5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "ErdosSzekeres33Sanity.thm2_2_es_ax5_4_le_5_nonvacuous",
+      "lean_statement_sha256": "f7cdf22b0f2dd2512538c797336e548b77e84f7f54d8e94d851238debf56c030"
+    },
+    {
+      "claim_id": "thm2_2_es_tier0_4_exact",
+      "informal_statement": "There exists an alternating triple system on Fin 8 containing no convex 4-gon, and every alternating triple system on Fin 9 contains a convex 4-gon.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_2_es_tier0_4_exact",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "be204b2e4cb9d49e5c2f7d166b70a55c4ddd91cb3857dce3573f896a6f77f0bf"
+    },
+    {
+      "claim_id": "thm2_3_es_geo4_5_ge_11",
+      "informal_statement": "There exists an alternating geo4-valid triple system on Fin 9 with no convex 5-gon and exactly 50 convex 4-subsets, and there exists an alternating geo4-valid triple system on Fin 10 with no convex 5-gon and exactly 82 convex 4-subsets.",
+      "lean_theorem": "ErdosSzekeres33Challenge.thm2_3_es_geo4_5_ge_11",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "ab9a3bfd315738e054315fe5b741b2c15e93598486165b2e1335d706710d24bd"
+    },
+    {
+      "claim_id": "prong3_cup_cap_and_etv_bounds",
+      "informal_statement": "Explicit x-distinct general-position finite subsets of ℝ² realize: (i) sizes 33, 34, and 35 avoiding 6-cups and 5-caps; (ii) size 126 avoiding 7-cups and 6-caps; (iii) size 25 avoiding convex 7-gons, 5-caps, and 6-cups (certifying N(7, 5, 6) ≥ 25); (iv) size 31 avoiding convex 7-gons, 6-caps, and 7-cups (certifying N(7, 6, 7) ≥ 31); (v) size 16 avoiding convex 6-gons (certifying ES(6) ≥ 17); and (vi) size 32 avoiding convex 7-gons (certifying ES(7) ≥ 33).",
+      "lean_theorem": "ErdosSzekeres33Challenge.prong3_cup_cap_and_etv_bounds",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "",
+      "lean_statement_sha256": "c43f81cae769830343c7b4b906b33d1b81ef73f02e09b89769bbe7dbf22a3ce9"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ErdosSzekeres33Challenge.ValidLayerSignature",
+      "kind": "nat_truncating_sub",
+      "justification": "At forbidK = 7 the upper bound is exactly 6. ForbidK ≤ 1 admits no positive final entry. Nonemptiness and the local positive-length proof guard the last index r−1."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.centralProj",
+      "kind": "division_operator",
+      "justification": "Both real quotients map y = 0 to zero. Every framed cluster has y > 0. An unframed singleton can have y = 0, but every nonempty admissible chain there has length one by strict projected x, independent of its image. No inverse or order argument is needed there."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.dumitruSubcubes",
+      "kind": "nat_truncating_sub",
+      "justification": "Only the tail contributes. A zero entry would truncate and one would give zero exactly. Both sums require all entries ≥ 3, so every included subtraction is exact."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.survivingSubcubes",
+      "kind": "nat_truncating_sub",
+      "justification": "At six the factor is 4. Other tail factors are h−1 on the same ≥ 3 filter, excluding underflow even though arbitrary lists may include zero."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.thm1_1_census_33",
+      "kind": "nat_truncating_sub",
+      "justification": "Each surviving factor equals its original or decreases from 5 to 4. Nonnegative products preserve this inequality, so per-list subtraction before summation loses nothing."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.thm1_2_far_chain_visibility",
+      "kind": "nat_truncating_sub",
+      "justification": "m ≥ 3 makes m−2 exact. The two w bounds yield 3 ≤ m+1−w ≤ m, guarding the successor index. k ≥ 4 makes k−1 exact."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.thm1_2_supporting_chord",
+      "kind": "nat_truncating_sub",
+      "justification": "k ≥ 4 makes both k−3 bounds at least one, with no truncation."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.thm2_1_clause_set_and_count",
+      "kind": "division_operator",
+      "justification": "The divisor is the constant 3 after the entire product. Below five the product is zero. Otherwise five consecutive integers include a multiple of three, so flooring changes nothing."
+    },
+    {
+      "declaration": "ErdosSzekeres33Challenge.thm2_1_clause_set_and_count",
+      "kind": "nat_truncating_sub",
+      "justification": "For n = 0 through 3 larger offsets truncate but a factor is already exactly zero. At four n−4 is zero. There are no distinct five-tuples in those cases, and all offsets are exact from five onward."
+    }
+  ]
+}
