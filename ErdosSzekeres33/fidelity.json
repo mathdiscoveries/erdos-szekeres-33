@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ErdosSzekeres33",
   "spec_module": "Challenge",
-  "sources_sha256": "90fe58e6d0bfcc79aaaede7e5d3b368de8c4987531e09619d6be750636d44d22",
+  "sources_sha256": "baa25fb8aab963973905e729e8ede0219c3b855e6e9fa673ab5d3ed687e30cdc",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "pure-math",

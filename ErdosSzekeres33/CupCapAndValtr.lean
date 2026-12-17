@@ -25,8 +25,9 @@ import Mathlib.Tactic.Positivity
 # (`W_{6,5}` at `35/36`, `W_{7,6}` at `126/127`), Erdős–Tuza–Valtr Lower Bounds
 # (`N(7,5,6) ≥ 25`, `N(7,6,7) ≥ 31`), and Strong Valtr Cluster Elimination in `ℝ²`
 
-Proves unconditionally in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard
-axioms only):
+Proves in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only;
+items 1–3 are unconditional, while Theorem 1.4 in item 4 explicitly assumes the
+adapted central-projection frame and outward-chain gluing hypotheses):
 
 1. **Cup-Cap Geometry & Erdős–Szekeres (1935) Theorem (`erdos_szekeres_cup_cap`):**
    - Every `x`-monotone cup (resp. cap) is strictly convex (`InConvexPosition`).
@@ -50,12 +51,17 @@ axioms only):
      and `ES(7) ≥ 33` (`32` pts).
 4. **Theorem 1.4 (`thm1_4_strong_valtr_clusters`):**
    - Via orientation-preserving central projection `Φ̃(x, y) = (x / y, -1 / y)` and
-     `erdos_szekeres_cup_cap`, proves that in any strongly mutually avoiding `m`-cluster
-     decomposition `P = ⋃_{t : Fin m} A t` in `ℝ²` avoiding convex `7`-gons:
+     `erdos_szekeres_cup_cap`, proves that for any `7`-gon-free decomposition
+     `P = ⋃_{t : Fin m} A t` into pairwise disjoint nonempty planar clusters **assuming**
+     (i) every cluster `A t` of size `≥ 2` lies in an adapted central-projection frame
+     `ValtrClusterInFrame (A t) (⋃_{s ≠ t} A s)` (`hframe`) and (ii) the outward-chain
+     gluing inequality `∑ t, (C t).length ≤ 6` for every family of nonempty outward chains
+     `C t` in `A t` (`hglue`, assumed rather than derived from planar mutual avoidance):
      (a) `m ≥ 4` with all `|A t| ≥ 2` is impossible;
      (b) `m = 3` with all `|A t| ≥ 2` forces `P.card ≤ 18 < 33`;
      (c) `m = 3` with one singleton and two clusters of size `≥ 2` forces `P.card ≤ 28 < 33`
-         unconditionally.
+         from the self-contained monotone cup-cap bound (under those explicit frame and
+         gluing hypotheses, without importing Baek's 2025 refinement to `23`).
 -/
 
 @[expose] public section
@@ -869,7 +875,7 @@ theorem prong3_cup_cap_walls :
     have h126 : Q.card = 126 := by simpa [show Nat.choose 9 5 = 126 by decide] using hQcard
     exact ⟨Q, h126, hQxd, hQgp, hQcup, hQcap⟩
 
-/-! ### 4. Theorem 1.4: Strong Valtr Mutually-Avoiding Cluster Elimination in `ℝ²` -/
+/-! ### 4. Theorem 1.4: Valtr Cluster Elimination in `ℝ²` (under Frame and Gluing Hypotheses) -/
 
 /-- Central projection `Φ̃(x, y) = (x / y, -1 / y)` on the upper half-plane `{y > 0}`.
 Preserves all triple orientations and maps outward chains (bulging away from `(0, 0)`)
@@ -1102,20 +1108,22 @@ lemma valtrCluster_size_bound {A K : Finset (ℝ × ℝ)} {c k : ℕ}
     simp only [hex_pre x hxM, ↓reduceDIte]
     exact (hex_pre x hxM).choose_spec.1
 
-/-- **Theorem 1.4 (Strong Valtr Mutually-Avoiding Cluster Elimination at `k = 7`, `n = 33`):**
-Suppose `m` disjoint nonempty clusters `A : Fin m → Finset (ℝ × ℝ)` satisfy:
-1. Their union `P = Finset.univ.biUnion A` has no convex `7`-gon;
-2. For each cluster `t`, any choice of outward chains `C t ⊆ A t` (`|C t| = c t`) glues into
-   a strictly convex set `⋃_t C t` (hence `∑ t, c t ≤ 6`, where `c t = 1` if `|A t| = 1`
-   and `2 ≤ c t` if `2 ≤ |A t|`);
-3. Each cluster `A t` of size `≥ 2` admits a Valtr central-projection frame against
-   `K_t = ⋃_{s ≠ t} A s` (`ValtrClusterInFrame`), so having no outward `(c t + 1)`-chain
-   bounds `(A t).card ≤ Nat.choose (7 + (c t + 1) - 4) (7 - 2)`.
+/-- **Theorem 1.4 (Valtr Cluster Elimination under Frame and Gluing Hypotheses at `k = 7`, `n = 33`):**
+Suppose `m` pairwise disjoint nonempty clusters `A : Fin m → Finset (ℝ × ℝ)` satisfy the
+explicit hypotheses:
+1. Their union `P = Finset.univ.biUnion A` has no convex `7`-gon (`hno7`);
+2. Each cluster `A t` of size `≥ 2` lies in a common adapted central-projection frame
+   against `K_t = ⋃_{s ≠ t} A s` (`hframe : ValtrClusterInFrame`), so having no outward
+   `(c t + 1)`-chain bounds `(A t).card ≤ Nat.choose (7 + (c t + 1) - 4) (7 - 2)`;
+3. The outward-chain gluing inequality `∑ t, (C t).length ≤ 6` holds for every family of
+   nonempty outward chains `C t` in `A t` (`hglue`, assumed directly rather than derived
+   from planar mutual avoidance).
 Then:
-- **(a)** For `m ≥ 4` with all `(A t).card ≥ 2`, NO `7`-gon-free configuration exists;
+- **(a)** For `m ≥ 4` with all `(A t).card ≥ 2`, NO such configuration exists;
 - **(b)** For `m = 3` with all `(A t).card ≥ 2`, `P.card ≤ 18 < 33`;
 - **(c)** For `m = 3` with one singleton and two clusters of size `≥ 2`, `P.card ≤ 28 < 33`
-  unconditionally from the self-contained monotone cup-cap bound. -/
+  from the self-contained monotone cup-cap bound (under `hframe` and `hglue`, without
+  importing Baek's 2025 refinement to `23`). -/
 theorem thm1_4_strong_valtr_clusters {m : ℕ} (A : Fin m → Finset (ℝ × ℝ))
     (hdisj : Pairwise (fun s t => Disjoint (A s) (A t)))
     (hne : ∀ t : Fin m, (A t).Nonempty)

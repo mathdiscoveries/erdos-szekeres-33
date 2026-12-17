@@ -12,10 +12,10 @@
     },
     {
       "path": "ErdosSzekeres33/CupCapAndValtr.lean",
-      "source_sha256": "8dc5f0ae2c86d4bc11506f341c402f126a6e0f1e29690c6256ec9e3782bd2d93",
-      "source_lines": 1295,
-      "reader_sha256": "8dc5f0ae2c86d4bc11506f341c402f126a6e0f1e29690c6256ec9e3782bd2d93",
-      "reader_lines": 1295,
+      "source_sha256": "7441787a02c3603af34802c216644367731a63a25480f2eb04751fbf26c662c5",
+      "source_lines": 1303,
+      "reader_sha256": "7441787a02c3603af34802c216644367731a63a25480f2eb04751fbf26c662c5",
+      "reader_lines": 1303,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "87a37c5c0a8eb86d9882d330cac8f1bd4e8b7c08c05a40a7e48cfa599615e89e",
       "dossier_code_sha256": "7bd9e2b31f58833261915872561d6673cb79a81937aa704ea4b94923559ee99c",
@@ -116,15 +116,15 @@
       "path": "ErdosSzekeres33/fidelity.json",
       "source_sha256": "888502d6c803a7621576305d822f1cca78f568d497e1858de6bd1b725cc2d85e",
       "source_lines": 284,
-      "reader_sha256": "7914b13df0a6dae2e01000b3785841aaf03f256601f198ceacf11d1aa818a797",
+      "reader_sha256": "f2200ac397a3d9804eac01858285db170955a86174f1aabcbab7e176d5406cde",
       "reader_lines": 249,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ErdosSzekeres33/receipt.json",
-      "source_sha256": "88daa139831b1e59df58fc7b6f5506311fd1ac8308f72b571ce1d90e27da9d0d",
+      "source_sha256": "f2f2400a4dae0495d4eccefa05e2c103c4e2bad1eaa5f2e75a76c33f34a50e36",
       "source_lines": 4616,
-      "reader_sha256": "f4768588e5aa86c0e999285007910a729b71c297332e91ca91b88ad4c03d0e33",
+      "reader_sha256": "3b7968594aed4b270418a4ae0c28aac3c0b16925300755b84bd44dc835972789",
       "reader_lines": 3895,
       "summary": "standalone reader metadata export"
     },
