@@ -33,7 +33,7 @@ sources:
   - title: "Convex-Layer Pruning, Orientation-Axiom Separations, and Cup-Cap Barriers for the Open Erdős-Szekeres Heptagon Problem"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/erdos-szekeres-33"
+    id: "https://doi.org/10.5281/zenodo.25333260"
     type: original-proof
     relationship: other
     author_endorsement: participated
@@ -46,6 +46,8 @@ sources:
       explicit planar cup-cap and Erdős-Tuza-Valtr lower-bound constructions.
       ES(7) = 33 itself remains open. AI systems generated and checked this
       work. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/erdos-szekeres-33.
+    location: "https://doi.org/10.5281/zenodo.25333260"
   - title: "Notes on the 33-point Erdős-Szekeres problem"
     authors:
       - "Bogdan Dumitru"
