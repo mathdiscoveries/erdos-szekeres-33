@@ -57,6 +57,7 @@ See `ErdosSzekeres33/BARRIERS.md` for supporting external items outside Lean and
 - **V. Koshelev and A. Koshka (2026)**, *Combinatorial geometry of Erdős–Szekeres type problems: SAT/ASP modeling and linear subreduction* (`arXiv:2604.20120`): SAT and ASP models of Erdős–Szekeres variants over rank-3 signotopes, with an SMT search for a geometric realization (Sec. 5.2) (related work; no result here depends on it).
 - **M. Schroeder (2026)**, *Erdős–Szekeres: Upper Bounds for Convex Heptagons and Octagons*, Zenodo preprint, Sept. 19, 2026 (`doi:10.5281/zenodo.22842891`): unrefereed computer-assisted preprint reporting `ES(7) <= 81`, `ES(8) <= 319`, and `M(7, 5, 6) = 25` (`N_force(7, 5, 6) = 26`, distinct abscissae, general position) with Lean finite checks using native evaluation (not replayed here; noted in `ErdosSzekeres33/BARRIERS.md`).
 - **A. Uyar (2026)**, *Seventy-Two Points Force a Convex Heptagon*, Zenodo preprint v2, Dec. 12, 2026 (`doi:10.5281/zenodo.25128413`): unrefereed Lean-formalized preprint reporting `ES(7) <= 72` (human peer review pending; not replayed here; noted in `ErdosSzekeres33/BARRIERS.md`).
+- **H. Bergold and M. Scheucher (2025)**, *Investigating simple drawings of K_n using SAT*, arXiv:2504.02650: Section 5.5 and Theorem 18 read; a simple drawing of K_12 with neither crossing-maximal K_5, named in the companion paper beside the geo4 lower bound; not used in the Lean development.
 
 ## Build and Verify
 

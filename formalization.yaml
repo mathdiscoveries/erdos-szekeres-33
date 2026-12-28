@@ -388,6 +388,16 @@ sources:
       Unrefereed preprint reporting ES(7) <= 72 with an accompanying Lean
       proof. Background literature context only; no theorem of this
       formalization depends on it.
+  - title: "Investigating Simple Drawings of K_n using SAT"
+    authors:
+      - "Helena Bergold"
+      - "Manfred Scheucher"
+    id: "https://arxiv.org/abs/2504.02650"
+    type: paper
+    location: "arXiv:2504.02650 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Section 5.5 and Theorem 18 read. A simple drawing of K_12 with neither crossing-maximal K_5, named in the companion paper beside the geo4 lower bound; not used in the Lean development."
 
 related_formalizations:
   - id: "https://doi.org/10.5281/zenodo.22842891"
