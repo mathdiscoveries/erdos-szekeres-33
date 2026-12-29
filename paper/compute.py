@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """Self-contained hermetic verification script for erdos-szekeres-33.
 
-Independently computes and verifies in exact zero-float integer arithmetic:
+Recomputes the following in exact integer arithmetic. Some lines rest on
+mathematics outside this script. The counts at n = 33 in item 2 evaluate
+formulas, with 71 geo4 clauses assumed for each quadruple. The Strong Valtr
+search uses Baek's bound as an input. The Euclidean reading of the n = 8
+catalog uses the theorem of Goodman and Pollack on stretchability.
   1. Prong 1: Exact 33-point convex-layer signature census (22,765 valid
      compositions across 6 <= r <= 11; 10,121 with all layers >= 3; 6,792 and
      15,026 containing an inner 6-gon; 20,342,705 Dumitru sub-cubes; 3,748,896
      eliminated at w_i = 5), exhaustive 2^6 = 64 completion audit at w_i = 5
-     plus Z^2 ++-+ realization, Strong Valtr cluster bounds (0, 18, 28, 23),
-     and 6 distinct 32-point 7-gon-free Z^2 layer realizations with full
-     supporting-chord and far-chain visibility checks.
-  2. Prong 2: Universal Reduced-AX5 = Full-AX5 clause counts (40 at n=5, 240 at
-     n=6, 9,493,440 at n=33) and Dumitru base CNF sizes, exhaustive n = 5
+     plus Z^2 ++-+ realization, Strong Valtr cluster bounds 18, 28 and 23
+     (the case with bound 0 is not tested here),
+     and 6 distinct 32-point 7-gon-free Z^2 layer realizations. The visibility
+     check covers every pair of layers whose inner layer has m >= 3 points and
+     every cyclic window of 1 to m - 2 edges of that whole layer. It does not
+     cover the other convex polygons inside the outer layer.
+  2. Prong 2: Reduced-AX5 = Full-AX5, compared as clause sets at n = 5 (40
+     clauses) and n = 6 (240). By formula, 9,493,440 clauses at n = 33 and Dumitru base CNF sizes, exhaustive n = 5
      (2^10 = 1,024) and n = 6 (2^20 = 1,048,576) bitmask hierarchy audits,
      Tier-0 4-gon-free census for n = 3..9 (ES_T(4) = 9), explicit n = 9 and
      n = 10 geo4-valid 5-gon-free certificates (ES_{geo4}(5) >= 11), complete
@@ -1077,6 +1084,7 @@ def main() -> int:
     assert (len(w_76), cu, ca, go) == (126, 6, 5, 9)
     em.emit('wall_w76_n', len(w_76))
     em.emit('wall_w76_onepole', len(w_76) + 1)
+    # 128 counts both poles; the pure cup-cap threshold is len(w_76) + 1 = 127.
     em.emit('wall_w76_force', len(w_76) + 2)
     em.emit('wall_w76_maxgon', go)
 
