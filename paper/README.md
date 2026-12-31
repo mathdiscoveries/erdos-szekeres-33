@@ -4,17 +4,14 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Self-contained hermetic verification script for erdos-szekeres-33. | Sections 1, 3, 4, 5 | 19 s |
+| `paper/compute.py` | Self-contained hermetic verification script for erdos-szekeres-33. | Sections 1, 3, 4, 5 | 5 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
-
-## What rests on a program
-
-The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
-The timed runs used Python 3.11.15.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
 ## Copies with changes
@@ -23,7 +20,9 @@ Programs supplied with changes:
 
 - `compute.py`: a copy; the opening comment says which steps rest on mathematics outside the script and what the visibility check covers, and a comment explains the number 128; no line of code differs. SHA-256 of the original: `5a7aa031ee48d25308b6db1c6daaa48cbc79fc4ffcf389a09fca6a48ae3ae0b3`; of this copy: `b917cc15adaf7492f76e8c959480031c28d2291ef151d8e254e6def5effbc16a`.
 
-These files belong to the edition 2026-12-28-v4 of the paper.
+These files belong to the edition 2026-12-31-v3 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-31-v5 -->
 
 ## Checksums
 
